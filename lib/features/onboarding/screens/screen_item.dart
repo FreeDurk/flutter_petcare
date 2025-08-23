@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
-class OnboardingScreenItem extends StatelessWidget {
+class ScreenItem extends StatelessWidget {
   final String title;
   final String subTitle;
-  final Widget image;
+  final String image;
 
-  const OnboardingScreenItem({
+  const ScreenItem({
     super.key,
     required this.title,
     required this.subTitle,
@@ -17,30 +17,11 @@ class OnboardingScreenItem extends StatelessWidget {
     return SafeArea(
       child: Column(
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  vertical: 20,
-                  horizontal: 20,
-                ),
-                child: Text(
-                  "Sign In",
-                  style: Theme.of(context).textTheme.labelLarge!.copyWith(
-                    color: Theme.of(context).colorScheme.primary,
-                  ),
-                ),
-              ),
-            ],
-          ),
-
           Expanded(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                // Image takes space flexibly
-                Expanded(child: image),
+                Flexible(child: Image.asset(image)),
 
                 // Title
                 Padding(
@@ -65,23 +46,6 @@ class OnboardingScreenItem extends StatelessWidget {
                   ),
                 ),
               ],
-            ),
-          ),
-
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
-            child: SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                onPressed: () => print('Next'),
-                child: Text(
-                  "Next",
-                  style: Theme.of(context).textTheme.labelLarge!.copyWith(
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
             ),
           ),
         ],
